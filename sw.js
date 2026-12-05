@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='monbudget-shell-v2-2';
+const CACHE='monbudget-shell-v2-3';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('monbudget-shell-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
